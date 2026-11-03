@@ -21,9 +21,7 @@ def add_observation():
     stream = request.form.get("stream_name")
 
     if animal and stream:
-        new_obs = Observation(
-            animal_name=animal, stream_name=stream, animal_type="sea"
-        )
+        new_obs = Observation(animal_name=animal, stream_name=stream, animal_type="sea")
         db.session.add(new_obs)
         db.session.commit()
 

@@ -1,0 +1,52 @@
+---
+- name: Kubernetes Daily Monitoring Routine
+  hosts: k8s_cp
+  tasks:
+    - name: CLUSTER STATUS
+      command: kubectl get nodes -o wide
+      register: cluster_nodes
+
+    - name: RESOURCE MONITORING (nodes)
+      command: kubectl top nodes
+      register: top_nodes
+
+    - name: RESOURCE MONITORING (pods)
+      command: kubectl top pods --all-namespaces
+      register: top_pods
+
+    - name: POD HEALTH
+      shell: kubectl get pods --all-namespaces | grep -v Running | grep -v Completed || true
+      register: failed_pods
+
+    - name: ACCESS MONITORING
+      shell: kubectl get clusterrolebindings | grep -E "admin|system:" || true
+      register: access_monitor
+
+    - name: RECENT SYSTEM EVENTS
+      shell: kubectl get events -n kube-system --sort-by='.metadata.creationTimestamp' | tail -n 15 || true
+      register: system_events
+
+    - name: Generate Daily Health Report
+      delegate_to: localhost
+      copy:
+        dest: "./k8s_daily_report_{{ ansible_date_time.date }}.txt"
+        content: |
+          --- KUBERNETES DAILY HEALTH REPORT ---
+          
+          ===== CLUSTER STATUS =====
+          {{ cluster_nodes.stdout }}
+          
+          ===== RESOURCE MONITORING (nodes) =====
+          {{ top_nodes.stdout }}
+          
+          ===== RESOURCE MONITORING (pods) =====
+          {{ top_pods.stdout }}
+          
+          ===== FAILED PODS =====
+          {{ failed_pods.stdout }}
+
+          ===== ACCESS MONITORING =====
+          {{ access_monitor.stdout }}
+
+          ===== RECENT SYSTEM EVENTS =====
+          {{ system_events.stdout }}

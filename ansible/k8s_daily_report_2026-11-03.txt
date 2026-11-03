@@ -1,0 +1,125 @@
+--- KUBERNETES DAILY HEALTH REPORT ---
+
+===== CLUSTER STATUS =====
+NAME        STATUS   ROLES           AGE   VERSION    INTERNAL-IP       EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION       CONTAINER-RUNTIME
+k8s-cp      Ready    control-plane   12d   v1.33.13   192.168.100.204   <none>        Ubuntu 22.04.5 LTS   5.15.0-198-generic   containerd://2.2.1
+k8s-web-1   Ready    <none>          12d   v1.33.13   192.168.100.205   <none>        Ubuntu 22.04.5 LTS   5.15.0-198-generic   containerd://2.2.1
+k8s-web-2   Ready    <none>          12d   v1.33.13   192.168.100.206   <none>        Ubuntu 22.04.5 LTS   5.15.0-198-generic   containerd://2.2.1
+k8s-web-3   Ready    <none>          12d   v1.33.13   192.168.100.207   <none>        Ubuntu 22.04.5 LTS   5.15.0-198-generic   containerd://2.2.1
+
+===== RESOURCE MONITORING (nodes) =====
+NAME        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k8s-cp      56m          2%       1249Mi          67%         
+k8s-web-1   18m          0%       1190Mi          63%         
+k8s-web-2   18m          0%       1245Mi          66%         
+k8s-web-3   24m          1%       1207Mi          64%         
+
+===== RESOURCE MONITORING (pods) =====
+NAMESPACE        NAME                                       CPU(cores)   MEMORY(bytes)   
+default          land-app-d8fb6bc67-dcztl                   1m           63Mi            
+default          land-app-d8fb6bc67-rnhxh                   1m           63Mi            
+default          land-app-d8fb6bc67-wmgp4                   1m           61Mi            
+default          sea-app-549f95c9fc-44rmg                   1m           63Mi            
+default          sea-app-549f95c9fc-6hpzl                   1m           63Mi            
+default          sea-app-549f95c9fc-92cbg                   1m           61Mi            
+ingress-nginx    ingress-nginx-controller-8d79c648b-rv6fn   1m           44Mi            
+kube-flannel     kube-flannel-ds-2fv8b                      3m           10Mi            
+kube-flannel     kube-flannel-ds-frkj4                      4m           10Mi            
+kube-flannel     kube-flannel-ds-pjkdc                      4m           10Mi            
+kube-flannel     kube-flannel-ds-vdz24                      5m           12Mi            
+kube-system      coredns-674b8bbfcf-rgvn6                   1m           19Mi            
+kube-system      coredns-674b8bbfcf-s2tzp                   1m           16Mi            
+kube-system      etcd-k8s-cp                                9m           59Mi            
+kube-system      kube-apiserver-k8s-cp                      21m          272Mi           
+kube-system      kube-controller-manager-k8s-cp             6m           61Mi            
+kube-system      kube-proxy-57g4k                           1m           21Mi            
+kube-system      kube-proxy-hbtkl                           1m           18Mi            
+kube-system      kube-proxy-plv2f                           1m           15Mi            
+kube-system      kube-proxy-r7jqp                           1m           16Mi            
+kube-system      kube-scheduler-k8s-cp                      4m           29Mi            
+kube-system      metrics-server-6f9bf66-bgh2j               2m           18Mi            
+metallb-system   controller-6d9b64d49f-fqmb5                1m           14Mi            
+metallb-system   speaker-f56kf                              3m           16Mi            
+metallb-system   speaker-tx6dn                              2m           16Mi            
+metallb-system   speaker-wg75k                              2m           16Mi            
+metallb-system   speaker-xghx5                              2m           19Mi            
+
+===== FAILED PODS =====
+NAMESPACE        NAME                                       READY   STATUS      RESTARTS   AGE
+
+===== ACCESS MONITORING =====
+cluster-admin                                                   ClusterRole/cluster-admin                                                          12d
+kubeadm:apiserver-kubelet-client                                ClusterRole/system:kubelet-api-admin                                               12d
+kubeadm:cluster-admins                                          ClusterRole/cluster-admin                                                          12d
+kubeadm:kubelet-bootstrap                                       ClusterRole/system:node-bootstrapper                                               12d
+kubeadm:node-autoapprove-bootstrap                              ClusterRole/system:certificates.k8s.io:certificatesigningrequests:nodeclient       12d
+kubeadm:node-autoapprove-certificate-rotation                   ClusterRole/system:certificates.k8s.io:certificatesigningrequests:selfnodeclient   12d
+kubeadm:node-proxier                                            ClusterRole/system:node-proxier                                                    12d
+metallb-system:controller                                       ClusterRole/metallb-system:controller                                              12d
+metallb-system:speaker                                          ClusterRole/metallb-system:speaker                                                 12d
+metrics-server:system:auth-delegator                            ClusterRole/system:auth-delegator                                                  50m
+system:basic-user                                               ClusterRole/system:basic-user                                                      12d
+system:controller:attachdetach-controller                       ClusterRole/system:controller:attachdetach-controller                              12d
+system:controller:certificate-controller                        ClusterRole/system:controller:certificate-controller                               12d
+system:controller:clusterrole-aggregation-controller            ClusterRole/system:controller:clusterrole-aggregation-controller                   12d
+system:controller:cronjob-controller                            ClusterRole/system:controller:cronjob-controller                                   12d
+system:controller:daemon-set-controller                         ClusterRole/system:controller:daemon-set-controller                                12d
+system:controller:deployment-controller                         ClusterRole/system:controller:deployment-controller                                12d
+system:controller:disruption-controller                         ClusterRole/system:controller:disruption-controller                                12d
+system:controller:endpoint-controller                           ClusterRole/system:controller:endpoint-controller                                  12d
+system:controller:endpointslice-controller                      ClusterRole/system:controller:endpointslice-controller                             12d
+system:controller:endpointslicemirroring-controller             ClusterRole/system:controller:endpointslicemirroring-controller                    12d
+system:controller:ephemeral-volume-controller                   ClusterRole/system:controller:ephemeral-volume-controller                          12d
+system:controller:expand-controller                             ClusterRole/system:controller:expand-controller                                    12d
+system:controller:generic-garbage-collector                     ClusterRole/system:controller:generic-garbage-collector                            12d
+system:controller:horizontal-pod-autoscaler                     ClusterRole/system:controller:horizontal-pod-autoscaler                            12d
+system:controller:job-controller                                ClusterRole/system:controller:job-controller                                       12d
+system:controller:legacy-service-account-token-cleaner          ClusterRole/system:controller:legacy-service-account-token-cleaner                 12d
+system:controller:namespace-controller                          ClusterRole/system:controller:namespace-controller                                 12d
+system:controller:node-controller                               ClusterRole/system:controller:node-controller                                      12d
+system:controller:persistent-volume-binder                      ClusterRole/system:controller:persistent-volume-binder                             12d
+system:controller:pod-garbage-collector                         ClusterRole/system:controller:pod-garbage-collector                                12d
+system:controller:pv-protection-controller                      ClusterRole/system:controller:pv-protection-controller                             12d
+system:controller:pvc-protection-controller                     ClusterRole/system:controller:pvc-protection-controller                            12d
+system:controller:replicaset-controller                         ClusterRole/system:controller:replicaset-controller                                12d
+system:controller:replication-controller                        ClusterRole/system:controller:replication-controller                               12d
+system:controller:resourcequota-controller                      ClusterRole/system:controller:resourcequota-controller                             12d
+system:controller:root-ca-cert-publisher                        ClusterRole/system:controller:root-ca-cert-publisher                               12d
+system:controller:route-controller                              ClusterRole/system:controller:route-controller                                     12d
+system:controller:selinux-warning-controller                    ClusterRole/system:controller:selinux-warning-controller                           12d
+system:controller:service-account-controller                    ClusterRole/system:controller:service-account-controller                           12d
+system:controller:service-cidrs-controller                      ClusterRole/system:controller:service-cidrs-controller                             12d
+system:controller:service-controller                            ClusterRole/system:controller:service-controller                                   12d
+system:controller:statefulset-controller                        ClusterRole/system:controller:statefulset-controller                               12d
+system:controller:ttl-after-finished-controller                 ClusterRole/system:controller:ttl-after-finished-controller                        12d
+system:controller:ttl-controller                                ClusterRole/system:controller:ttl-controller                                       12d
+system:controller:validatingadmissionpolicy-status-controller   ClusterRole/system:controller:validatingadmissionpolicy-status-controller          12d
+system:coredns                                                  ClusterRole/system:coredns                                                         12d
+system:discovery                                                ClusterRole/system:discovery                                                       12d
+system:kube-controller-manager                                  ClusterRole/system:kube-controller-manager                                         12d
+system:kube-dns                                                 ClusterRole/system:kube-dns                                                        12d
+system:kube-scheduler                                           ClusterRole/system:kube-scheduler                                                  12d
+system:metrics-server                                           ClusterRole/system:metrics-server                                                  50m
+system:monitoring                                               ClusterRole/system:monitoring                                                      12d
+system:node                                                     ClusterRole/system:node                                                            12d
+system:node-proxier                                             ClusterRole/system:node-proxier                                                    12d
+system:public-info-viewer                                       ClusterRole/system:public-info-viewer                                              12d
+system:service-account-issuer-discovery                         ClusterRole/system:service-account-issuer-discovery                                12d
+system:volume-scheduler                                         ClusterRole/system:volume-scheduler                                                12d
+
+===== RECENT SYSTEM EVENTS =====
+50m         Normal    Pulling             pod/metrics-server-7db6b59f65-nv8cv    Pulling image "registry.k8s.io/metrics-server/metrics-server:v0.9.1"
+50m         Normal    Pulled              pod/metrics-server-7db6b59f65-nv8cv    Successfully pulled image "registry.k8s.io/metrics-server/metrics-server:v0.9.1" in 7.262s (7.262s including waiting). Image size: 23577923 bytes.
+50m         Normal    Created             pod/metrics-server-7db6b59f65-nv8cv    Created container: metrics-server
+50m         Normal    Started             pod/metrics-server-7db6b59f65-nv8cv    Started container metrics-server
+50m         Normal    Pulling             pod/metrics-server-6f9bf66-bgh2j       Pulling image "registry.k8s.io/metrics-server/metrics-server:v0.9.1"
+50m         Normal    ScalingReplicaSet   deployment/metrics-server              Scaled up replica set metrics-server-6f9bf66 from 0 to 1
+50m         Normal    Scheduled           pod/metrics-server-6f9bf66-bgh2j       Successfully assigned kube-system/metrics-server-6f9bf66-bgh2j to k8s-web-3
+50m         Normal    SuccessfulCreate    replicaset/metrics-server-6f9bf66      Created pod: metrics-server-6f9bf66-bgh2j
+50m         Normal    Started             pod/metrics-server-6f9bf66-bgh2j       Started container metrics-server
+50m         Normal    Created             pod/metrics-server-6f9bf66-bgh2j       Created container: metrics-server
+50m         Normal    Pulled              pod/metrics-server-6f9bf66-bgh2j       Successfully pulled image "registry.k8s.io/metrics-server/metrics-server:v0.9.1" in 7.303s (7.303s including waiting). Image size: 23577923 bytes.
+50m         Warning   Unhealthy           pod/metrics-server-7db6b59f65-nv8cv    Readiness probe failed: HTTP probe failed with statuscode: 500
+50m         Normal    Killing             pod/metrics-server-7db6b59f65-nv8cv    Stopping container metrics-server
+50m         Normal    SuccessfulDelete    replicaset/metrics-server-7db6b59f65   Deleted pod: metrics-server-7db6b59f65-nv8cv
+50m         Normal    ScalingReplicaSet   deployment/metrics-server              Scaled down replica set metrics-server-7db6b59f65 from 1 to 0

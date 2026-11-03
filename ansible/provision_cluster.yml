@@ -1,6 +1,6 @@
 ---
 - name: Provision Podman VMs on Proxmox
-  hosts: proxmox_host # Make sure this is defined in your inventory
+  hosts: proxmox_host
   tasks:
     - name: Clone Template to 3 New VMs
       command: qm clone 107 {{ item.vmid }} --name {{ item.name }} --full 1
