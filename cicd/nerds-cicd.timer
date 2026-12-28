@@ -1,0 +1,10 @@
+[Unit]
+Description=Poll Git repo every 2 minutes for NERDS OpenShift CI/CD
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=2min
+Unit=nerds-cicd.service
+
+[Install]
+WantedBy=timers.target

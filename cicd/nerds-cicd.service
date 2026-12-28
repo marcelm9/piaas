@@ -1,0 +1,7 @@
+[Unit]
+Description=NERDS OpenShift CI/CD Pipeline
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/piaas/cicd/pipeline.sh
