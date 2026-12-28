@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_DIR="${HOME}/piaas"
-BRANCH="main"
+REPO_DIR="${REPO_DIR:-$HOME/piaas}"
+BRANCH="${BRANCH:-main}"
 NAMESPACE="nerds-app"
 APP_NAME="nerds-web"
 APP_DIR="web-openshift"
 WATCH_PATHS=("web-openshift" "openshift")
+FORCE_RUN="${1:-}"
+SHORT_SHA=""
 
 log() {
-  echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*"
+  echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" >&2
 }
 
 poll_and_fetch() {
@@ -19,6 +21,12 @@ poll_and_fetch() {
   local local_sha remote_sha
   local_sha=$(git rev-parse HEAD)
   remote_sha=$(git rev-parse "origin/$BRANCH")
+
+  if [[ "$FORCE_RUN" == "--force" ]]; then
+    log "Stage 1 [FORCE]: Forced run requested for commit ${local_sha:0:7}."
+    SHORT_SHA="${local_sha:0:7}"
+    return 0
+  fi
 
   if [[ "$local_sha" == "$remote_sha" ]]; then
     log "Stage 1 [POLL]: No new commits on origin/$BRANCH ($local_sha). Exiting."
@@ -32,8 +40,8 @@ poll_and_fetch() {
   fi
 
   log "Stage 1 [FETCH]: Relevant changes detected ($local_sha -> $remote_sha). Pulling..."
-  git pull --ff-only origin "$BRANCH"
-  echo "${remote_sha:0:7}"
+  git pull --ff-only origin "$BRANCH" >&2
+  SHORT_SHA="${remote_sha:0:7}"
 }
 
 build_and_push() {
@@ -79,12 +87,11 @@ test_deployment() {
 
 main() {
   eval "$(crc oc-env)"
-  local short_sha
-  short_sha=$(poll_and_fetch)
-  build_and_push "$short_sha"
-  deploy_to_openshift "$short_sha"
+  poll_and_fetch
+  build_and_push "$SHORT_SHA"
+  deploy_to_openshift "$SHORT_SHA"
   test_deployment
-  log "Pipeline completed successfully for commit $short_sha."
+  log "Pipeline completed successfully for commit $SHORT_SHA."
 }
 
 main "$@"
