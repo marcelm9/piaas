@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nerds-web
+  labels:
+    app: nerds-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nerds-web
+  template:
+    metadata:
+      labels:
+        app: nerds-web
+    spec:
+      containers:
+        - name: nerds-web
+          image: image-registry.openshift-image-registry.svc:5000/nerds-app/nerds-web:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              value: "postgresql+psycopg2://nerds_user:nerds_pass@192.168.100.30:5432/nerds_db"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
